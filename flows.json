@@ -1,0 +1,168 @@
+[
+    {
+        "id": "8b19a074744437ad",
+        "type": "tab",
+        "label": "Flow 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a397b68015ada8e6",
+        "type": "mqtt in",
+        "z": "8b19a074744437ad",
+        "name": "",
+        "topic": "ecoshift/ecoscore",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "1c2a30e228d9ff6c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 330,
+        "y": 200,
+        "wires": [
+            [
+                "eb4520609e841c05",
+                "16388b7144a88d9c"
+            ]
+        ]
+    },
+    {
+        "id": "eb4520609e841c05",
+        "type": "function",
+        "z": "8b19a074744437ad",
+        "name": "function",
+        "func": "msg.payload = {\n    chatId: XXXXXXXXX,\n    type: \"message\",\n    content: msg.payload\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 1,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 200,
+        "wires": [
+            [
+                "4a41dc9b38315f2a",
+                "1457446a6e5e6012"
+            ]
+        ]
+    },
+    {
+        "id": "4a41dc9b38315f2a",
+        "type": "telegram sender",
+        "z": "8b19a074744437ad",
+        "name": "",
+        "bot": "7825b7e3507f8ae0",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 820,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "16388b7144a88d9c",
+        "type": "debug",
+        "z": "8b19a074744437ad",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "1457446a6e5e6012",
+        "type": "debug",
+        "z": "8b19a074744437ad",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "1c2a30e228d9ff6c",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "ecoshift/ecoscore",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "7825b7e3507f8ae0",
+        "type": "telegram bot",
+        "botname": "EcoShift Drive Summary",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "addressfamily": "4",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "dc02da3b1042cce3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-telegrambot": "17.1.2"
+        }
+    }
+]
